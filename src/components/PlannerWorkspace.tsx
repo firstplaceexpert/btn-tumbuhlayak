@@ -223,18 +223,18 @@ export const PlannerWorkspace: React.FC<PlannerWorkspaceProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-2 self-start sm:self-auto">
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
           <button
             type="button"
             onClick={onSwitchNfcCard}
-            className="h-9 px-3 rounded-control border border-control bg-sheet hover:bg-well text-xs font-medium text-ink transition-colors whitespace-nowrap"
+            className="h-10 sm:h-9 px-3 rounded-control border border-control bg-sheet hover:bg-well text-xs font-medium text-ink transition-colors whitespace-nowrap"
           >
             Scan kartu lain
           </button>
           <button
             type="button"
             onClick={onGoToAnalytics}
-            className="h-9 px-4 rounded-control bg-brand hover:bg-brand-hover text-white text-sm font-semibold transition-colors whitespace-nowrap"
+            className="h-10 sm:h-9 px-4 rounded-control bg-brand hover:bg-brand-hover text-white text-sm font-semibold transition-colors whitespace-nowrap"
           >
             Valuasi, susut & KPR
           </button>

@@ -204,17 +204,17 @@ export const ArisanLayerView: React.FC<ArisanLayerViewProps> = ({
           </p>
         </div>
 
-        {/* 3 Clean Sub-Tabs */}
+        {/* 3 Clean Sub-Tabs (Single swipeable bar on phones, crisp inline on tablet/desktop) */}
         <div
-          className="inline-flex self-start xl:self-auto bg-well p-1 rounded-[12px] border border-hairline flex-wrap sm:flex-nowrap flex-shrink-0"
+          className="w-full xl:w-auto flex flex-nowrap overflow-x-auto no-scrollbar bg-well p-1 rounded-[12px] border border-hairline flex-shrink-0 gap-1"
           role="tablist"
           aria-label="Bagian halaman Arisan Rumah Harian"
         >
           {(
             [
-              { id: 'katalog', label: 'Katalog & Kuota Unit', icon: Building2 },
-              { id: 'kalkulator', label: 'Kalkulator 1 Rumah/Hr', icon: Calculator },
-              { id: 'aturan', label: 'Aturan Hak Huni & SHM', icon: Lock },
+              { id: 'katalog', label: 'Katalog Unit', fullLabel: 'Katalog & Kuota Unit', icon: Building2 },
+              { id: 'kalkulator', label: 'Kalkulator', fullLabel: 'Kalkulator 1 Rumah/Hr', icon: Calculator },
+              { id: 'aturan', label: 'Aturan SHM', fullLabel: 'Aturan Hak Huni & SHM', icon: Lock },
             ] as const
           ).map((t) => {
             const Icon = t.icon;
@@ -226,14 +226,15 @@ export const ArisanLayerView: React.FC<ArisanLayerViewProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSectionTab(t.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-[9px] text-[13px] font-medium transition-colors whitespace-nowrap ${
+                className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 py-2 rounded-[9px] text-xs sm:text-[13px] font-medium transition-colors whitespace-nowrap ${
                   active
                     ? 'bg-sheet text-brand font-semibold border border-hairline shadow-[0_1px_2px_rgba(31,36,43,0.06)]'
                     : 'text-ink-secondary hover:text-ink border border-transparent'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
-                <span>{t.label}</span>
+                <span className="sm:hidden">{t.label}</span>
+                <span className="hidden sm:inline">{t.fullLabel}</span>
               </button>
             );
           })}
@@ -304,7 +305,7 @@ export const ArisanLayerView: React.FC<ArisanLayerViewProps> = ({
 
                 <p className="text-sm text-blue-100 leading-relaxed">
                   Gunakan kartu kunci NFC{' '}
-                  <span className="font-mono font-semibold text-white bg-white/15 px-1.5 py-0.5 rounded">
+                  <span className="inline-block whitespace-nowrap font-mono font-semibold text-white bg-white/15 px-1.5 py-0.5 rounded">
                     {ownedRecord.uid}
                   </span>{' '}
                   untuk membuka editor denah rumah tumbuh.{' '}
@@ -314,7 +315,7 @@ export const ArisanLayerView: React.FC<ArisanLayerViewProps> = ({
               </div>
 
               <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 flex-shrink-0">
-                <div className="px-4 py-3 rounded-[10px] bg-sheet text-ink min-w-[230px] flex items-center justify-between gap-3">
+                <div className="px-4 py-3 rounded-[10px] bg-sheet text-ink w-full sm:w-auto sm:min-w-[230px] flex items-center justify-between gap-3">
                   <div>
                     <BtnLogo size="sm" />
                     <div className="text-xs font-mono font-semibold text-ink mt-1.5">
@@ -808,7 +809,7 @@ export const ArisanLayerView: React.FC<ArisanLayerViewProps> = ({
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
               {[
                 {
                   step: 'Tahap 1',

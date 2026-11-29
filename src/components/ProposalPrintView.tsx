@@ -94,7 +94,7 @@ export const ProposalPrintView: React.FC<ProposalPrintViewProps> = ({
       </div>
 
       {/* Printable A4 Executive Sheet */}
-      <article className="border border-hairline rounded-card bg-sheet p-6 sm:p-8 space-y-7 print-sheet">
+      <article className="border border-hairline rounded-card bg-sheet p-4 sm:p-8 space-y-6 sm:space-y-7 print-sheet">
         <header className="pb-5 border-b-2 border-brand flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-1.5">
             <BtnLogo size="md" showTagline />
@@ -152,7 +152,7 @@ export const ProposalPrintView: React.FC<ProposalPrintViewProps> = ({
           <h3 className="font-display text-sm font-semibold text-ink">
             2. Valuasi properti: nilai awal, setelah penyusutan, & setelah renovasi
           </h3>
-          <div className="grid grid-cols-2 lg:grid-cols-4 border border-hairline rounded-control divide-y lg:divide-y-0 lg:divide-x divide-rule">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-hairline rounded-control divide-y sm:divide-y-0 lg:divide-x divide-rule">
             <div className="p-3.5">
               <div className="text-xs text-ink-secondary">Nilai awal serah terima</div>
               <div className="mt-1 text-base font-semibold text-ink tabular-nums">

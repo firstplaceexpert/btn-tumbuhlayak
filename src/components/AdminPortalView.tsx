@@ -522,7 +522,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
   return (
     <div className="space-y-8 animate-panel-enter">
       {/* Warm Illustrated Admin Header Banner */}
-      <section className="rounded-[20px] border border-hairline bg-gradient-to-r from-[#EEF4FD] via-[#FCFBF8] to-[#FEF7EA] p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <section className="rounded-[18px] sm:rounded-[20px] border border-hairline bg-gradient-to-r from-[#EEF4FD] via-[#FCFBF8] to-[#FEF7EA] p-4 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
         <div className="lg:col-span-8 space-y-3">
           <div className="inline-flex flex-wrap items-center gap-2 text-xs font-semibold">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-btnred text-white">
@@ -534,28 +534,29 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
             </span>
           </div>
 
-          <h1 className="font-display text-2xl font-bold text-ink tracking-[-0.015em] leading-snug">
-            Kendali undian arisan & pemrograman Kartu Kunci NFC BTN
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-ink tracking-[-0.015em] leading-snug">
+            Kendali undian arisan &amp; pemrograman Kartu Kunci NFC BTN
           </h1>
-          <p className="text-sm text-ink-secondary leading-relaxed max-w-2xl">
+          <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed max-w-2xl">
             Tentukan pemenang arisan melalui undian acak transparan atau penetapan antrean kesiapan akad, lalu program data sertifikat dan denah rumah ke Kartu Kunci Pintar NFC agar langsung aktif di akun nasabah.
           </p>
 
-          {/* 3 Focused Sub-Tabs */}
+          {/* 3 Focused Sub-Tabs (Single horizontal bar on mobile) */}
           <div
-            className="inline-flex bg-sheet p-1 rounded-[12px] border border-hairline flex-wrap sm:flex-nowrap pt-1"
+            className="w-full sm:w-auto flex flex-nowrap overflow-x-auto no-scrollbar bg-sheet p-1 rounded-[12px] border border-hairline gap-1"
             role="tablist"
             aria-label="Menu operasional Admin BTN"
           >
             {(
               [
-                { id: 'undian', label: 'Undian & Akad Arisan', icon: Dices },
+                { id: 'undian', label: 'Undian & Akad', fullLabel: 'Undian & Akad Arisan', icon: Dices },
                 {
                   id: 'program-nfc',
-                  label: `Program Kartu NFC${readyToProgramCount > 0 ? ` (${readyToProgramCount})` : ''}`,
+                  label: `Program NFC${readyToProgramCount > 0 ? ` (${readyToProgramCount})` : ''}`,
+                  fullLabel: `Program Kartu NFC${readyToProgramCount > 0 ? ` (${readyToProgramCount})` : ''}`,
                   icon: Cpu,
                 },
-                { id: 'riwayat', label: 'Daftar Unit & Riwayat', icon: History },
+                { id: 'riwayat', label: 'Riwayat', fullLabel: 'Daftar Unit & Riwayat', icon: History },
               ] as const
             ).map((t) => {
               const Icon = t.icon;
@@ -567,21 +568,22 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTab(t.id)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[9px] text-[13px] font-medium transition-colors whitespace-nowrap ${
+                  className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 sm:px-3.5 py-2 rounded-[9px] text-xs sm:text-[13px] font-medium transition-colors whitespace-nowrap ${
                     active
                       ? 'bg-brand text-white font-semibold'
                       : 'text-ink-secondary hover:text-ink'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
-                  <span>{t.label}</span>
+                  <span className="sm:hidden">{t.label}</span>
+                  <span className="hidden sm:inline">{t.fullLabel}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        <div className="lg:col-span-4">
+        <div className="hidden md:block lg:col-span-4">
           <div className="rounded-[14px] bg-[#F6F4EF] border border-hairline p-2 shadow-[0_10px_24px_-16px_rgba(31,36,43,0.18)]">
             <img
               src="/illustrations/admin-btn-console.jpg"
@@ -910,7 +912,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
           <form
             onSubmit={handleProgramCardSubmit}
             noValidate
-            className="lg:col-span-7 border border-hairline rounded-[18px] bg-sheet p-6 space-y-5"
+            className="lg:col-span-7 border border-hairline rounded-[18px] bg-sheet p-4 sm:p-6 space-y-4 sm:space-y-5"
           >
             <div className="pb-4 border-b border-rule space-y-1">
               <h2 className="font-display text-base font-semibold text-ink inline-flex items-center gap-2">

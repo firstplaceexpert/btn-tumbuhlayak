@@ -78,7 +78,7 @@ export const PropertyArisanCard: React.FC<PropertyArisanCardProps> = ({
           onClick={() => setFavorited((prev) => !prev)}
           aria-label={favorited ? `Hapus ${project.name} dari favorit` : `Simpan ${project.name} ke favorit`}
           aria-pressed={favorited}
-          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-sheet/92 backdrop-blur-sm flex items-center justify-center text-ink-secondary hover:text-btnred shadow-sm transition-colors"
+          className="absolute top-3 right-3 w-9 h-9 rounded-full bg-sheet/92 backdrop-blur-sm flex items-center justify-center text-ink-secondary hover:text-btnred shadow-sm transition-colors"
         >
           <Heart
             className={`w-4 h-4 ${favorited ? 'fill-btnred text-btnred' : ''}`}
@@ -108,7 +108,7 @@ export const PropertyArisanCard: React.FC<PropertyArisanCardProps> = ({
       </div>
 
       {/* Concise Visual Body */}
-      <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5 sm:gap-4">
         <div className="space-y-3.5">
           {/* City + Title + Price */}
           <div className="space-y-1">
@@ -229,7 +229,7 @@ export const PropertyArisanCard: React.FC<PropertyArisanCardProps> = ({
                 <button
                   type="button"
                   onClick={() => onAction(project)}
-                  className={`flex-1 h-9 px-3.5 rounded-control text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap ${
+                  className={`flex-1 h-10 sm:h-9 px-3.5 rounded-control text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap ${
                     isJoined
                       ? 'bg-positive text-white hover:bg-positive/90'
                       : 'bg-brand hover:bg-brand-hover text-white'
@@ -244,7 +244,7 @@ export const PropertyArisanCard: React.FC<PropertyArisanCardProps> = ({
                 <button
                   type="button"
                   onClick={() => onSimulateFull(project)}
-                  className="h-9 px-3 rounded-control border border-control bg-sheet hover:bg-well text-ink text-xs font-medium transition-colors whitespace-nowrap"
+                  className="h-10 sm:h-9 px-3 rounded-control border border-control bg-sheet hover:bg-well text-ink text-xs font-medium transition-colors whitespace-nowrap"
                 >
                   Penuhkan
                 </button>

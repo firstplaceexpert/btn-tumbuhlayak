@@ -109,7 +109,7 @@ export const ValuationAnalyticsView: React.FC<ValuationAnalyticsViewProps> = ({
           </div>
         </div>
 
-        <div className="lg:col-span-4">
+        <div className="hidden sm:block lg:col-span-4">
           <div className="rounded-[14px] bg-[#F6F4EF] border border-hairline p-2 shadow-[0_10px_24px_-16px_rgba(31,36,43,0.18)]">
             <img
               src="/illustrations/valuation-kpr-growth.jpg"
@@ -139,10 +139,10 @@ export const ValuationAnalyticsView: React.FC<ValuationAnalyticsViewProps> = ({
                 Asumsi heuristik · bukan KJPP
               </span>
             </div>
-            <div className="font-mono text-ink-secondary">
+            <div className="font-mono text-ink-secondary break-words">
               Nilai_Pasca_Susut = Tanah ({Math.round(profile.porsiNilaiTanah * 100)}%) + Bangunan × (1 - Usia/{profile.umurEkonomisTahun} × k_kondisi)
             </div>
-            <div className="font-mono text-brand">
+            <div className="font-mono text-brand break-words">
               Nilai_Renovasi = Nilai_Pasca_Susut + [ ∑(Biaya × α) × {valuation.synergyFactor.toFixed(2)} ] + Pemulihan
             </div>
             <p className="text-[11px] text-ink-secondary leading-relaxed">
@@ -273,7 +273,7 @@ export const ValuationAnalyticsView: React.FC<ValuationAnalyticsViewProps> = ({
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-2.5">
                     <div className="relative flex-1">
                       <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-medium text-ink-secondary">
                         Rp
@@ -287,7 +287,7 @@ export const ValuationAnalyticsView: React.FC<ValuationAnalyticsViewProps> = ({
                         onChange={(e) =>
                           setMonthlyIncome(parseSafeNumber(e.target.value, 0, 0, 500000000))
                         }
-                        className="w-full h-[38px] pl-9 pr-3 rounded-control border border-control bg-sheet text-sm font-mono tabular-nums text-ink focus:border-brand focus:outline-none"
+                        className="w-full h-10 sm:h-[38px] pl-9 pr-3 rounded-control border border-control bg-sheet text-[15px] sm:text-sm font-mono tabular-nums text-ink focus:border-brand focus:outline-none"
                         placeholder="Penghasilan bulanan"
                       />
                     </div>
@@ -321,22 +321,22 @@ export const ValuationAnalyticsView: React.FC<ValuationAnalyticsViewProps> = ({
                   </div>
 
                   {/* BTN Collateral & Loan Summary Strip */}
-                  <div className="grid grid-cols-3 gap-2.5 pt-1">
-                    <div className="p-3 rounded-control bg-well border border-hairline">
-                      <div className="text-xs text-ink-secondary">Pokok KPR</div>
-                      <div className="mt-0.5 text-sm font-mono font-semibold text-ink tabular-nums">
+                  <div className="grid grid-cols-3 gap-2 sm:gap-2.5 pt-1">
+                    <div className="p-2.5 sm:p-3 rounded-control bg-well border border-hairline min-w-0">
+                      <div className="text-[11px] sm:text-xs text-ink-secondary truncate">Pokok KPR</div>
+                      <div className="mt-0.5 text-xs sm:text-sm font-mono font-semibold text-ink tabular-nums truncate">
                         {formatRupiah(valuation.totalDevelopmentCost, true)}
                       </div>
                     </div>
-                    <div className="p-3 rounded-control bg-well border border-hairline">
-                      <div className="text-xs text-ink-secondary">Total bayar</div>
-                      <div className="mt-0.5 text-sm font-mono font-semibold text-ink tabular-nums">
+                    <div className="p-2.5 sm:p-3 rounded-control bg-well border border-hairline min-w-0">
+                      <div className="text-[11px] sm:text-xs text-ink-secondary truncate">Total bayar</div>
+                      <div className="mt-0.5 text-xs sm:text-sm font-mono font-semibold text-ink tabular-nums truncate">
                         {formatRupiah(activeLoan.totalPayment, true)}
                       </div>
                     </div>
-                    <div className="p-3 rounded-control bg-well border border-hairline">
-                      <div className="text-xs text-ink-secondary">Rasio LTV</div>
-                      <div className="mt-0.5 text-sm font-mono font-semibold text-brand tabular-nums">
+                    <div className="p-2.5 sm:p-3 rounded-control bg-well border border-hairline min-w-0">
+                      <div className="text-[11px] sm:text-xs text-ink-secondary truncate">Rasio LTV</div>
+                      <div className="mt-0.5 text-xs sm:text-sm font-mono font-semibold text-brand tabular-nums truncate">
                         {valuation.projectedNewPropertyValue > 0
                           ? formatPercent(
                               valuation.totalDevelopmentCost / valuation.projectedNewPropertyValue
@@ -379,7 +379,7 @@ export const ValuationAnalyticsView: React.FC<ValuationAnalyticsViewProps> = ({
             )}
           </div>
 
-          <div className="pt-3 border-t border-rule flex items-center justify-between text-xs text-ink-secondary">
+          <div className="pt-3 border-t border-rule flex flex-wrap items-center justify-between gap-2 text-xs text-ink-secondary">
             <span>Plafon rencana: {formatRupiah(valuation.totalDevelopmentCost)}</span>
             <button
               type="button"

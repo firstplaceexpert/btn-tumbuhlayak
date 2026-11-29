@@ -110,10 +110,10 @@ export const AppShell: React.FC<AppShellProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-frame flex flex-col">
+    <div className="min-h-[100dvh] bg-frame flex flex-col">
       {/* Floating Horizontal Top Navigation Bar */}
-      <div className="sticky top-3 z-40 px-3 sm:px-5 pt-3 no-print">
-        <header className="max-w-[1260px] mx-auto bg-sheet/95 backdrop-blur-md border border-hairline rounded-[16px] shadow-[0_8px_28px_-8px_rgba(15,23,42,0.12)] px-3.5 sm:px-5 h-16 flex items-center justify-between gap-3">
+      <div className="sticky top-2 sm:top-3 z-40 px-2.5 sm:px-5 pt-2 sm:pt-3 no-print">
+        <header className="max-w-[1260px] mx-auto bg-sheet/95 backdrop-blur-md border border-hairline rounded-[14px] sm:rounded-[16px] shadow-[0_8px_28px_-8px_rgba(15,23,42,0.12)] px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
           {/* Left: Official BTN Wordmark */}
           <div className="flex items-center gap-2.5 flex-shrink-0">
             <button
@@ -131,10 +131,10 @@ export const AppShell: React.FC<AppShellProps> = ({
             </button>
           </div>
 
-          {/* Center: Horizontal Navigation Menu */}
+          {/* Center: Horizontal Navigation Menu (Visible from Tablet md: upward!) */}
           <nav
             aria-label="Navigasi utama"
-            className="hidden lg:flex items-center gap-0.5 flex-shrink-0"
+            className="hidden md:flex items-center gap-0.5 flex-shrink-0"
           >
             {isAdmin ? (
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-btnred-soft border border-btnred-border text-btnred text-[13px] font-semibold">
@@ -209,9 +209,9 @@ export const AppShell: React.FC<AppShellProps> = ({
                   )}
                 </button>
 
-                {/* Menu Perencanaan & Nilai Rumah (hanya muncul setelah kartu NFC terverifikasi) */}
+                {/* Menu Perencanaan & Nilai Rumah (Desktop lg: inline; Tablet md: via menu pill) */}
                 {isPropertyUnlocked && (
-                  <>
+                  <div className="hidden lg:flex items-center gap-0.5">
                     <span className="h-5 w-px bg-hairline mx-1 flex-shrink-0" aria-hidden="true" />
 
                     {PROPERTY_NAV_ITEMS.map((item) => {
@@ -250,7 +250,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                         </button>
                       );
                     })}
-                  </>
+                  </div>
                 )}
               </>
             )}
@@ -366,18 +366,24 @@ export const AppShell: React.FC<AppShellProps> = ({
               )}
             </div>
 
-            {/* Mobile Hamburger Button */}
+            {/* Mobile & Tablet Labeled Account/Menu Button (Discoverable + 44px touch target) */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-[10px] border border-hairline bg-well text-ink hover:bg-active"
-              aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+              className="lg:hidden inline-flex items-center gap-1.5 h-10 pl-1.5 pr-3 rounded-[10px] border border-hairline bg-well text-ink hover:bg-active transition-colors"
+              aria-label={mobileMenuOpen ? 'Tutup menu akun & navigasi' : 'Buka menu akun & navigasi'}
               aria-expanded={mobileMenuOpen}
             >
+              <span className="w-6 h-6 rounded-full bg-brand text-white text-[10px] font-display font-bold flex items-center justify-center flex-shrink-0">
+                {userInitials}
+              </span>
+              <span className="text-xs font-semibold">
+                {mobileMenuOpen ? 'Tutup' : 'Menu'}
+              </span>
               {mobileMenuOpen ? (
-                <X className="w-4 h-4" aria-hidden="true" />
+                <X className="w-3.5 h-3.5 text-ink-secondary" aria-hidden="true" />
               ) : (
-                <Menu className="w-4 h-4" aria-hidden="true" />
+                <Menu className="w-3.5 h-3.5 text-ink-secondary" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -533,12 +539,112 @@ export const AppShell: React.FC<AppShellProps> = ({
         )}
       </div>
 
-      {/* Centered Warm Workspace Sheet */}
-      <div className="flex-1 px-3 sm:px-6 pt-5 pb-10 min-w-0">
-        <main className="max-w-[1220px] mx-auto bg-sheet border border-hairline rounded-sheet min-w-0 print-sheet">
-          <div className="px-5 py-6 sm:px-9 sm:py-8">{children}</div>
+      {/* Centered Warm Workspace Sheet (Reserves bottom bar clearance on phones) */}
+      <div
+        className={`flex-1 px-2.5 sm:px-5 lg:px-6 pt-3.5 sm:pt-5 min-w-0 ${
+          !isAdmin ? 'pb-24 md:pb-10' : 'pb-10'
+        }`}
+      >
+        <main className="max-w-[1220px] mx-auto bg-sheet border border-hairline rounded-[16px] sm:rounded-sheet min-w-0 print-sheet">
+          <div className="px-3.5 py-4 sm:px-7 sm:py-6 lg:px-9 lg:py-8">{children}</div>
         </main>
       </div>
+
+      {/* Fixed Mobile Bottom Navigation Bar (Customer Workspace · Thumb-friendly 54px targets) */}
+      {!isAdmin && (
+        <nav
+          aria-label="Navigasi bawah seluler"
+          className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-sheet/95 backdrop-blur-md border-t border-hairline shadow-[0_-6px_22px_-8px_rgba(15,23,42,0.12)] px-2 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] no-print"
+        >
+          <div
+            className={`grid gap-1 max-w-md mx-auto ${
+              isPropertyUnlocked ? 'grid-cols-5' : 'grid-cols-3'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => handleNavClick('beranda')}
+              aria-current={activeTab === 'beranda' ? 'page' : undefined}
+              className={`min-h-[48px] rounded-[10px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors ${
+                activeTab === 'beranda'
+                  ? 'bg-brand-soft text-brand'
+                  : 'text-ink-secondary hover:text-ink'
+              }`}
+            >
+              <Home className="w-4 h-4" aria-hidden="true" />
+              <span>Beranda</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleNavClick('arisan')}
+              aria-current={activeTab === 'arisan' ? 'page' : undefined}
+              className={`min-h-[48px] rounded-[10px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors ${
+                activeTab === 'arisan'
+                  ? 'bg-brand-soft text-brand'
+                  : 'text-ink-secondary hover:text-ink'
+              }`}
+            >
+              <Users className="w-4 h-4" aria-hidden="true" />
+              <span>Arisan</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleNavClick('nfc')}
+              aria-current={activeTab === 'nfc' ? 'page' : undefined}
+              className={`min-h-[48px] rounded-[10px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors relative ${
+                activeTab === 'nfc'
+                  ? 'bg-brand-soft text-brand'
+                  : 'text-ink-secondary hover:text-ink'
+              }`}
+            >
+              <span className="relative">
+                <Wifi className="w-4 h-4" aria-hidden="true" />
+                <span
+                  className={`absolute -top-0.5 -right-1.5 w-2 h-2 rounded-full ${
+                    isPropertyUnlocked ? 'bg-positive' : 'bg-btnred'
+                  }`}
+                  aria-hidden="true"
+                />
+              </span>
+              <span>Scan NFC</span>
+            </button>
+
+            {isPropertyUnlocked && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => handleNavClick('planner')}
+                  aria-current={activeTab === 'planner' ? 'page' : undefined}
+                  className={`min-h-[48px] rounded-[10px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors ${
+                    activeTab === 'planner'
+                      ? 'bg-brand-soft text-brand'
+                      : 'text-ink-secondary hover:text-ink'
+                  }`}
+                >
+                  <Compass className="w-4 h-4" aria-hidden="true" />
+                  <span>Denah</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleNavClick('analytics')}
+                  aria-current={activeTab === 'analytics' ? 'page' : undefined}
+                  className={`min-h-[48px] rounded-[10px] flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-colors ${
+                    activeTab === 'analytics'
+                      ? 'bg-brand-soft text-brand'
+                      : 'text-ink-secondary hover:text-ink'
+                  }`}
+                >
+                  <BarChart3 className="w-4 h-4" aria-hidden="true" />
+                  <span>Valuasi</span>
+                </button>
+              </>
+            )}
+          </div>
+        </nav>
+      )}
     </div>
   );
 };

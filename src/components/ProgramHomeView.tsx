@@ -76,11 +76,11 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
   };
 
   const content = (
-    <div className="space-y-12 animate-panel-enter">
+    <div className="space-y-8 sm:space-y-10 lg:space-y-12 animate-panel-enter">
       {/* ================================================================= */}
       {/* 1. VISUAL-FIRST HERO (Punchy, Bold Numbers, Minimal Text!)        */}
       {/* ================================================================= */}
-      <section className="rounded-[24px] border border-hairline bg-gradient-to-br from-[#EAF2FF] via-[#FCFBF8] to-[#FEF6E6] p-6 sm:p-9 lg:p-10 overflow-hidden relative">
+      <section className="rounded-[20px] sm:rounded-[24px] border border-hairline bg-gradient-to-br from-[#EAF2FF] via-[#FCFBF8] to-[#FEF6E6] p-4 sm:p-7 lg:p-10 overflow-hidden relative">
         <div
           className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full bg-brand/10 blur-3xl"
           aria-hidden="true"
@@ -90,15 +90,15 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
           aria-hidden="true"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-          <div className="lg:col-span-6 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center relative z-10">
+          <div className="lg:col-span-6 space-y-4 sm:space-y-6">
             {isPublic ? (
               <div className="inline-flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand text-white text-xs font-semibold whitespace-nowrap">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand text-white text-[11px] sm:text-xs font-semibold whitespace-nowrap">
                   <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
                   BTN Housingpreneur Batch 3
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-btnred-soft text-btnred border border-btnred-border text-xs font-bold whitespace-nowrap">
+                <span className="px-2.5 py-1 rounded-full bg-btnred-soft text-btnred border border-btnred-border text-[11px] sm:text-xs font-bold whitespace-nowrap">
                   1 Rumah / Hari
                 </span>
               </div>
@@ -117,12 +117,12 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
               </div>
             )}
 
-            <div className="space-y-3">
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-ink leading-[1.14] tracking-[-0.025em]">
+            <div className="space-y-2.5 sm:space-y-3">
+              <h1 className="font-display text-[26px] sm:text-4xl lg:text-[40px] font-extrabold text-ink leading-[1.15] tracking-[-0.025em]">
                 {isPublic ? (
                   <>
                     Punya Rumah BTN mulai{' '}
-                    <span className="text-brand">Rp 50rb/hari</span>
+                    <span className="text-brand whitespace-nowrap">Rp 50rb/hari</span>
                   </>
                 ) : (
                   <>
@@ -132,7 +132,7 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
                 )}
               </h1>
 
-              <p className="text-[15px] text-ink-secondary leading-relaxed max-w-lg">
+              <p className="text-[13.5px] sm:text-[15px] text-ink-secondary leading-relaxed max-w-lg">
                 {isPublic
                   ? 'Arisan harian resmi mitra Bank BTN. 1 rumah diundi setiap hari, terima Kartu Kunci NFC, lalu kembangkan rumah tumbuh Anda.'
                   : 'Pantau sisa kuota perumahan sesuai domisili Anda atau pindai Kartu Kunci NFC untuk merancang denah rumah tumbuh.'}
@@ -140,35 +140,35 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
             </div>
 
             {/* 3 Scannable Big Stat Chips (Replaces wordy formula paragraph!) */}
-            <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-              <div className="p-3 rounded-[14px] bg-sheet/95 border border-hairline shadow-sm">
-                <div className="font-display text-base sm:text-lg font-extrabold text-brand tabular-nums">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              <div className="p-2.5 sm:p-3 rounded-[12px] sm:rounded-[14px] bg-sheet/95 border border-hairline shadow-sm">
+                <div className="font-display text-sm sm:text-lg font-extrabold text-brand tabular-nums leading-tight">
                   Rp 50rb
                 </div>
-                <div className="text-[11px] text-ink-secondary font-medium">Iuran / hari</div>
+                <div className="text-[10.5px] sm:text-[11px] text-ink-secondary font-medium mt-0.5">Iuran / hari</div>
               </div>
-              <div className="p-3 rounded-[14px] bg-sheet/95 border border-hairline shadow-sm">
-                <div className="font-display text-base sm:text-lg font-extrabold text-ochre tabular-nums">
+              <div className="p-2.5 sm:p-3 rounded-[12px] sm:rounded-[14px] bg-sheet/95 border border-hairline shadow-sm">
+                <div className="font-display text-sm sm:text-lg font-extrabold text-ochre tabular-nums leading-tight">
                   1 Rumah
                 </div>
-                <div className="text-[11px] text-ink-secondary font-medium">Diundi / hari</div>
+                <div className="text-[10.5px] sm:text-[11px] text-ink-secondary font-medium mt-0.5">Diundi / hari</div>
               </div>
-              <div className="p-3 rounded-[14px] bg-sheet/95 border border-hairline shadow-sm">
-                <div className="font-display text-base sm:text-lg font-extrabold text-positive">
+              <div className="p-2.5 sm:p-3 rounded-[12px] sm:rounded-[14px] bg-sheet/95 border border-hairline shadow-sm">
+                <div className="font-display text-sm sm:text-lg font-extrabold text-positive leading-tight">
                   100% Aman
                 </div>
-                <div className="text-[11px] text-ink-secondary font-medium">SHM di BTN</div>
+                <div className="text-[10.5px] sm:text-[11px] text-ink-secondary font-medium mt-0.5">SHM di BTN</div>
               </div>
             </div>
 
-            {/* Primary CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3">
+            {/* Primary CTA Buttons (Thumb-friendly 44px+ targets) */}
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
               {isPublic ? (
                 <>
                   <button
                     type="button"
                     onClick={() => onOpenRegister?.('jabodetabek', 'grand-harmoni-park')}
-                    className="h-12 px-6 rounded-[12px] bg-brand hover:bg-brand-hover text-white font-display font-semibold text-sm inline-flex items-center gap-2 shadow-[0_8px_20px_-6px_rgba(27,86,198,0.55)] transition-all hover:-translate-y-0.5"
+                    className="h-11 sm:h-12 px-6 rounded-[12px] bg-brand hover:bg-brand-hover text-white font-display font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-[0_8px_20px_-6px_rgba(27,86,198,0.55)] transition-all hover:-translate-y-0.5"
                   >
                     <span>Daftar Sekarang</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -176,7 +176,7 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
                   <button
                     type="button"
                     onClick={onOpenLogin}
-                    className="h-12 px-5 rounded-[12px] border border-control bg-sheet hover:bg-well text-ink font-display font-semibold text-sm transition-colors"
+                    className="h-11 sm:h-12 px-5 rounded-[12px] border border-control bg-sheet hover:bg-well text-ink font-display font-semibold text-sm inline-flex items-center justify-center transition-colors"
                   >
                     Masuk Akun
                   </button>
@@ -186,7 +186,7 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onGoToArisan?.(user.domicileZoneId)}
-                    className="h-11 px-5 rounded-[11px] bg-brand hover:bg-brand-hover text-white font-display font-semibold text-sm inline-flex items-center gap-2 transition-colors"
+                    className="h-11 px-5 rounded-[11px] bg-brand hover:bg-brand-hover text-white font-display font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
                   >
                     <Users className="w-4 h-4" aria-hidden="true" />
                     <span>Buka Arisan Wilayah Saya</span>
@@ -195,7 +195,7 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
                   <button
                     type="button"
                     onClick={hasUnlockedNfc ? onGoToPlanner : onGoToNfc}
-                    className="h-11 px-5 rounded-[11px] border border-brand-border bg-sheet hover:bg-brand-soft text-brand font-display font-semibold text-sm inline-flex items-center gap-2 transition-colors"
+                    className="h-11 px-5 rounded-[11px] border border-brand-border bg-sheet hover:bg-brand-soft text-brand font-display font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors"
                   >
                     {hasUnlockedNfc ? (
                       <>
@@ -216,18 +216,18 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
 
           {/* Right Friendly BTN Cartoon Illustration */}
           <div className="lg:col-span-6">
-            <div className="relative rounded-[20px] bg-[#F6F4EF] border border-hairline p-3 shadow-[0_18px_40px_-20px_rgba(31,36,43,0.2)]">
+            <div className="relative rounded-[18px] sm:rounded-[20px] bg-[#F6F4EF] border border-hairline p-2.5 sm:p-3 shadow-[0_18px_40px_-20px_rgba(31,36,43,0.2)]">
               <img
                 src="/illustrations/hero-home-btn.jpg"
                 alt="Ilustrasi keluarga muda Indonesia di depan rumah BTN memegang kunci dan kartu pintar NFC"
-                className="w-full h-auto rounded-[14px] object-cover block"
+                className="w-full h-auto rounded-[12px] sm:rounded-[14px] object-cover block"
               />
-              <div className="mt-2.5 flex items-center justify-between gap-2 px-1 text-[11px] font-semibold">
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] font-semibold">
                 <span className="inline-flex items-center gap-1 text-brand">
-                  <Home className="w-3.5 h-3.5" aria-hidden="true" />
-                  Contoh: Rp 170 Jt = 3.400 org (9,3 thn)
+                  <Home className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
+                  <span>Contoh: Rp 170 Jt = 3.400 org (9,3 thn)</span>
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-positive-soft text-positive">
+                <span className="px-2.5 py-0.5 rounded-full bg-positive-soft text-positive whitespace-nowrap">
                   Kartu NFC Aktif
                 </span>
               </div>
@@ -287,9 +287,9 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
           </span>
         </div>
 
-        {/* Region Filter Pills (Public only; logged-in customers stay domicile-locked) */}
+        {/* Region Filter Pills (Horizontal swipeable rail on mobile, wrap on tablet/desktop) */}
         {isPublic && (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex sm:flex-wrap gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
             {ARISAN_LOCATION_ZONES.map((z) => {
               const active = z.id === selectedFilterZone;
               return (
@@ -297,7 +297,7 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
                   key={z.id}
                   type="button"
                   onClick={() => setSelectedFilterZone(z.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                  className={`flex-shrink-0 min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap ${
                     active
                       ? 'bg-brand text-white border-brand shadow-[0_4px_12px_-4px_rgba(27,86,198,0.45)]'
                       : 'bg-well text-ink-secondary border-hairline hover:border-brand-border hover:text-ink'
@@ -311,7 +311,7 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
         )}
 
         {/* 3-Column Property Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {visibleProjects.map((project) => (
             <PropertyArisanCard
               key={project.id}
@@ -336,7 +336,7 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
           {/* Benefit 1: Daily Saving Illustration */}
           <article className="rounded-[20px] border border-brand-border/80 bg-sheet overflow-hidden shadow-[0_10px_26px_-18px_rgba(27,86,198,0.25)] flex flex-col">
             <div className="p-3.5 bg-gradient-to-b from-[#EEF4FD] to-[#FCFBF8] relative">
@@ -425,10 +425,10 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
         className="rounded-[22px] border border-hairline bg-sheet overflow-hidden shadow-[0_12px_30px_-18px_rgba(31,36,43,0.16)]"
       >
         {/* Compact Top Bar with Interactive Toggle */}
-        <div className="bg-gradient-to-r from-[#EEF4FD] via-[#FCFBF8] to-[#FDF1F2] px-6 py-5 border-b border-rule flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="bg-gradient-to-r from-[#EEF4FD] via-[#FCFBF8] to-[#FDF1F2] px-4 py-4 sm:px-6 sm:py-5 border-b border-rule flex flex-col md:flex-row md:items-center justify-between gap-3.5">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-btnred">
-              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+              <ShieldCheck className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
               <span>Jaminan Keamanan Bank BTN · SHM Aman 100%</span>
             </div>
             <h2 className="font-display text-lg sm:text-xl font-extrabold text-ink">
@@ -438,7 +438,7 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
 
           {/* Interactive 2-State Pill Switcher */}
           <div
-            className="inline-flex self-start md:self-auto bg-sheet p-1 rounded-[12px] border border-hairline shadow-sm"
+            className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex bg-sheet p-1 rounded-[12px] border border-hairline shadow-sm"
             role="tablist"
             aria-label="Simulasi skenario pembayaran pemenang"
           >
@@ -447,13 +447,13 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
               role="tab"
               aria-selected={safetyView === 'mangkir'}
               onClick={() => setSafetyView('mangkir')}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[9px] text-xs font-bold transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 sm:px-3.5 py-2 rounded-[9px] text-xs font-bold transition-colors whitespace-nowrap ${
                 safetyView === 'mangkir'
                   ? 'bg-btnred text-white shadow-sm'
                   : 'text-ink-secondary hover:text-ink'
               }`}
             >
-              <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+              <Lock className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
               <span>Jika Berhenti Bayar</span>
             </button>
             <button
@@ -461,20 +461,20 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
               role="tab"
               aria-selected={safetyView === 'lancar'}
               onClick={() => setSafetyView('lancar')}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[9px] text-xs font-bold transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 sm:px-3.5 py-2 rounded-[9px] text-xs font-bold transition-colors whitespace-nowrap ${
                 safetyView === 'lancar'
                   ? 'bg-positive text-white shadow-sm'
                   : 'text-ink-secondary hover:text-ink'
               }`}
             >
-              <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+              <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
               <span>Jika Iuran Lancar</span>
             </button>
           </div>
         </div>
 
         {/* Visual 3-Step Horizontal Icon Cards (Super Scannable!) */}
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {safetyView === 'mangkir' ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 animate-panel-enter">
               <div className="p-4 rounded-[16px] bg-btnred-soft/50 border border-btnred-border flex items-start gap-3.5">
@@ -577,21 +577,21 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
       {/* 5. SHORT, BOLD CTA FOOTER BANNER (Public Mode)                    */}
       {/* ================================================================= */}
       {isPublic && (
-        <section className="rounded-[22px] btn-hero-surface text-white px-7 py-8 sm:px-9 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <section className="rounded-[20px] sm:rounded-[22px] btn-hero-surface text-white px-5 py-6 sm:px-9 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-5">
           <div className="space-y-1">
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-white">
+            <h2 className="font-display text-lg sm:text-2xl font-extrabold text-white">
               Siap punya rumah BTN pertamamu?
             </h2>
-            <p className="text-sm text-blue-100">
+            <p className="text-xs sm:text-sm text-blue-100">
               Daftar 1 menit — pilih proyek mitra BTN sesuai domisili Anda.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 flex-shrink-0">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 flex-shrink-0">
             <button
               type="button"
               onClick={() => onOpenRegister?.('jabodetabek', 'grand-harmoni-park')}
-              className="h-12 px-6 rounded-[12px] bg-btnred hover:bg-btnred-hover text-white font-display font-semibold text-sm inline-flex items-center gap-2 transition-colors whitespace-nowrap shadow-sm"
+              className="h-11 sm:h-12 px-6 rounded-[12px] bg-btnred hover:bg-btnred-hover text-white font-display font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shadow-sm"
             >
               <span>Daftar Sekarang</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -599,7 +599,7 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
             <button
               type="button"
               onClick={onOpenLogin}
-              className="h-12 px-5 rounded-[12px] bg-white/15 hover:bg-white/25 border border-white/25 text-white font-display font-semibold text-sm transition-colors whitespace-nowrap"
+              className="h-11 sm:h-12 px-5 rounded-[12px] bg-white/15 hover:bg-white/25 border border-white/25 text-white font-display font-semibold text-sm inline-flex items-center justify-center transition-colors whitespace-nowrap"
             >
               Masuk
             </button>
@@ -615,9 +615,9 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
 
   // Public Landing Page Shell (Clean header: ONLY btn TumbuhLayak, Masuk, Daftar)
   return (
-    <div className="min-h-screen bg-frame flex flex-col">
-      <div className="sticky top-3 z-40 px-3 sm:px-6 pt-3">
-        <header className="max-w-[1220px] mx-auto bg-sheet/95 backdrop-blur-md border border-hairline rounded-[16px] shadow-[0_8px_28px_-10px_rgba(31,36,43,0.12)] px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <div className="min-h-[100dvh] bg-frame flex flex-col">
+      <div className="sticky top-2 sm:top-3 z-40 px-2.5 sm:px-6 pt-2 sm:pt-3">
+        <header className="max-w-[1220px] mx-auto bg-sheet/95 backdrop-blur-md border border-hairline rounded-[14px] sm:rounded-[16px] shadow-[0_8px_28px_-10px_rgba(31,36,43,0.12)] px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
           <div className="hidden sm:block">
             <BtnLogo size="md" showTagline />
           </div>
@@ -625,18 +625,18 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
             <BtnLogo size="sm" />
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
             <button
               type="button"
               onClick={onOpenLogin}
-              className="h-9 px-3.5 sm:px-4 rounded-[9px] border border-control bg-sheet hover:bg-well text-[13px] font-semibold text-ink transition-colors whitespace-nowrap"
+              className="h-10 sm:h-9 px-3 sm:px-4 rounded-[9px] border border-control bg-sheet hover:bg-well text-xs sm:text-[13px] font-semibold text-ink transition-colors whitespace-nowrap"
             >
               Masuk
             </button>
             <button
               type="button"
               onClick={() => onOpenRegister?.('jabodetabek', 'grand-harmoni-park')}
-              className="h-9 px-3.5 sm:px-4 rounded-[9px] bg-brand hover:bg-brand-hover text-white text-[13px] font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+              className="h-10 sm:h-9 px-3 sm:px-4 rounded-[9px] bg-brand hover:bg-brand-hover text-white text-xs sm:text-[13px] font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
             >
               <span>Daftar</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -645,7 +645,7 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
         </header>
       </div>
 
-      <main className="flex-1 px-3 sm:px-6 pt-6 pb-12">
+      <main className="flex-1 px-2.5 sm:px-6 pt-4 sm:pt-6 pb-10 sm:pb-12">
         <div className="max-w-[1220px] mx-auto">{content}</div>
       </main>
 

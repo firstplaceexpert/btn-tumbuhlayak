@@ -312,8 +312,8 @@ export const NfcScannerView: React.FC<NfcScannerViewProps> = ({
       {/* Header Row */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-btnred mb-1">
-            <span className="px-2 py-0.5 rounded bg-btnred-soft border border-btnred-border">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-btnred mb-1.5">
+            <span className="px-2.5 py-0.5 rounded bg-btnred-soft border border-btnred-border whitespace-nowrap">
               Scan Kartu Rumah Anda
             </span>
             <span>Verifikasi Akses Pemilik Unit BTN</span>
@@ -338,11 +338,11 @@ export const NfcScannerView: React.FC<NfcScannerViewProps> = ({
         )}
       </div>
 
-      {/* Balanced 2-Column NFC Scanner Workspace with Friendly BTN Illustration */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left (5 cols): Friendly BTN Cartoon Illustration + Compact 3-Step Guide */}
-        <aside className="lg:col-span-5 space-y-4">
-          <div className="rounded-[18px] border border-hairline bg-gradient-to-b from-[#EEF4FD] to-[#FCFBF8] p-3.5 shadow-[0_12px_28px_-18px_rgba(31,36,43,0.16)]">
+      {/* Balanced 2-Column NFC Scanner Workspace (Scanner Pad FIRST on phones/tablets!) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+        {/* Guide & Illustration (Below scanner on phone/tablet, Left column on desktop) */}
+        <aside className="order-2 lg:order-1 lg:col-span-5 space-y-4">
+          <div className="hidden sm:block rounded-[18px] border border-hairline bg-gradient-to-b from-[#EEF4FD] to-[#FCFBF8] p-3.5 shadow-[0_12px_28px_-18px_rgba(31,36,43,0.16)]">
             <img
               src="/illustrations/nfc-smart-card-scan.jpg"
               alt="Ilustrasi pemilik rumah BTN memindai kartu kunci pintar NFC ke perangkat"
@@ -384,10 +384,10 @@ export const NfcScannerView: React.FC<NfcScannerViewProps> = ({
           </section>
         </aside>
 
-        {/* Right (7 cols): Interactive Pure NFC Sensor Pad & Manual Verification */}
+        {/* Interactive NFC Sensor Pad & Manual Verification (FIRST above the fold on mobile!) */}
         <section
           aria-label="Pemindai kartu kunci rumah NFC BTN"
-          className="lg:col-span-7 border border-hairline rounded-[18px] bg-sheet p-6 sm:p-7 space-y-6"
+          className="order-1 lg:order-2 lg:col-span-7 border border-hairline rounded-[18px] bg-sheet p-4 sm:p-7 space-y-5 sm:space-y-6"
         >
           {/* Live Hardware Web NFC Readiness Indicator */}
           <div
@@ -469,12 +469,12 @@ export const NfcScannerView: React.FC<NfcScannerViewProps> = ({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-2">
+            <div className="w-full sm:w-auto flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-2">
               <button
                 type="button"
                 onClick={handleScanButtonClick}
                 disabled={scanPhase === 'scanning'}
-                className="inline-flex items-center gap-2 h-10 px-5 rounded-control bg-brand hover:bg-brand-hover disabled:opacity-60 text-white text-sm font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-2 h-11 sm:h-10 px-5 rounded-control bg-brand hover:bg-brand-hover disabled:opacity-60 text-white text-sm font-semibold transition-colors"
               >
                 {hasWebNfc ? (
                   <>
@@ -605,13 +605,13 @@ export const NfcScannerView: React.FC<NfcScannerViewProps> = ({
                     setManualUid(v.includes('|') ? v : v.toUpperCase());
                   }}
                   placeholder="Contoh: BTN-NFC-3672-0014 atau Token BTNL1|..."
-                  className="w-full h-10 pl-9 pr-3 rounded-control border border-control bg-sheet text-sm font-mono text-ink focus:border-brand focus:outline-none"
+                  className="w-full h-11 sm:h-10 pl-9 pr-3 rounded-control border border-control bg-sheet text-[15px] sm:text-sm font-mono text-ink focus:border-brand focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
                 disabled={scanPhase === 'scanning'}
-                className="h-10 px-5 rounded-control bg-ink hover:bg-ink/90 disabled:opacity-60 text-white text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+                className="h-11 sm:h-10 px-5 rounded-control bg-ink hover:bg-ink/90 disabled:opacity-60 text-white text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
               >
                 <Search className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Verifikasi Kartu</span>
