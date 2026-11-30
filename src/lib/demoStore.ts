@@ -7,7 +7,7 @@
 import { AdminAuditLog, DemoUser, NfcPropertyRecord } from '../types';
 import { DEMO_USERS, NFC_PROPERTY_REGISTRY } from '../data/nfcPropertyRegistry';
 
-const STORAGE_KEY = 'btn_tumbuhlayak_demo_state_v2';
+const STORAGE_KEY = 'btn_tumbuhlayak_demo_state_v3';
 
 export interface DemoStoreState {
   users: DemoUser[];

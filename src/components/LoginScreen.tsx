@@ -116,8 +116,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           arisanGroupName: 'Simulasi Klaster Jawa',
           arisanSlotNumber: 7,
           paidMonths: 10,
-          totalCycleMonths: 48,
-          monthlyContribution: 1500000,
+          totalCycleMonths: 185,
+          monthlyContribution: 900000,
           hasReceivedUnit: false,
           assignedNfcUid: null,
         },
@@ -218,7 +218,10 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         arisanGroupName: zone.clusterName,
         arisanSlotNumber: zone.registeredMembers + 1,
         paidMonths: 1,
-        totalCycleMonths: 48,
+        paidDays: 30,
+        totalCycleMonths: Math.ceil(
+          Math.ceil(zone.officialFlppPrice / zone.defaultDailyContribution) / 30
+        ),
         monthlyContribution: zone.defaultDailyContribution * 30,
         hasReceivedUnit: false,
         assignedNfcUid: null,

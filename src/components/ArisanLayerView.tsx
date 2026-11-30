@@ -174,7 +174,7 @@ export const ArisanLayerView: React.FC<ArisanLayerViewProps> = ({
   // Daily contribution comparison rows for Tab 2
   const contributionCompare = useMemo(
     () =>
-      [25_000, 50_000, 75_000, 100_000].map((daily) => ({
+      [20_000, 30_000, 50_000, 75_000].map((daily) => ({
         daily,
         model: calculateDailyOneHouseModel(calcHousePrice, daily, 0),
       })),
@@ -575,10 +575,10 @@ export const ArisanLayerView: React.FC<ArisanLayerViewProps> = ({
               {/* Quick Project Price Presets */}
               <div className="flex flex-wrap gap-1.5">
                 {[
-                  { label: 'Contoh Rp 170 Jt', price: 170_000_000, daily: 50_000 },
-                  { label: 'Grand Harmoni Rp 185 Jt', price: 185_000_000, daily: 50_000 },
-                  { label: 'Keandra Park Rp 168 Jt', price: 168_000_000, daily: 50_000 },
-                  { label: 'Komersial Rp 250 Jt', price: 250_000_000, daily: 50_000 },
+                  { label: 'Contoh Rp 170 Jt', price: 170_000_000, daily: 30_000 },
+                  { label: 'Grand Harmoni Rp 185 Jt', price: 185_000_000, daily: 30_000 },
+                  { label: 'Keandra Park Rp 168 Jt', price: 168_000_000, daily: 30_000 },
+                  { label: 'Komersial Rp 250 Jt', price: 250_000_000, daily: 30_000 },
                 ].map((preset) => (
                   <button
                     key={preset.label}
@@ -641,7 +641,7 @@ export const ArisanLayerView: React.FC<ArisanLayerViewProps> = ({
                   <input
                     id="calc-daily"
                     type="range"
-                    min={20_000}
+                    min={15_000}
                     max={100_000}
                     step={5_000}
                     value={calcDailyContribution}
@@ -649,7 +649,7 @@ export const ArisanLayerView: React.FC<ArisanLayerViewProps> = ({
                     className="w-full accent-[#1B56C6]"
                   />
                   <div className="flex flex-wrap gap-1.5 pt-1">
-                    {[25_000, 50_000, 75_000, 100_000].map((v) => (
+                    {[20_000, 30_000, 50_000, 75_000].map((v) => (
                       <button
                         key={v}
                         type="button"

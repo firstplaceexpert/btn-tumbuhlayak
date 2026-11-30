@@ -2,7 +2,7 @@
  * TumbuhLayak - Katalog Proyek Perumahan Mitra Bank BTN untuk Arisan Harian (1 Rumah / Hari)
  *
  * Setiap proyek menghitung kuota otomatis:
- *   Kuota Peserta = ceil(Harga Rumah / Iuran Harian)
+ *   Kuota Peserta = ceil(Harga Rumah / Iuran Harian Rp 30.000)
  *   Durasi Siklus = Kuota Peserta / 365 tahun
  *
  * Catatan transparansi:
@@ -15,7 +15,7 @@ import { BtnHousingProject } from '../types';
 
 export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
   // =========================================================================
-  // JABODETABEK (Plafon FLPP Rp 185 Jt · Kepmen PUPR 689/2023)
+  // JABODETABEK (Plafon FLPP Rp 185 Jt · Kuota 6.167 org @ Rp 30rb/hr · 16,9 thn)
   // =========================================================================
   {
     id: 'grand-harmoni-park',
@@ -32,8 +32,8 @@ export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
     bedrooms: 2,
     bathrooms: 1,
     price: 185_000_000,
-    dailyContribution: 50_000,
-    registeredMembers: 3280,
+    dailyContribution: 30_000,
+    registeredMembers: 5480,
     imageUrl: '/houses/grand-harmoni-park.jpg',
     sourceUrl: 'https://vistalandgroup.com/proyek/grand-harmoni-park/',
     sourceNote: 'Referensi proyek Vista Land Group (Muktiwari, Cibitung) · kuota simulasi',
@@ -54,8 +54,8 @@ export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
     bedrooms: 2,
     bathrooms: 1,
     price: 185_000_000,
-    dailyContribution: 50_000,
-    registeredMembers: 3490,
+    dailyContribution: 30_000,
+    registeredMembers: 5820,
     imageUrl: '/houses/harmoni-modern-cluster.jpg',
     sourceUrl: 'https://vistalandgroup.com/proyek/grand-harmoni-park/',
     sourceNote: 'Referensi kawasan Cileungsi · acuan FLPP Jabodetabek · kuota simulasi',
@@ -76,14 +76,14 @@ export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
     bedrooms: 2,
     bathrooms: 1,
     price: 185_000_000,
-    dailyContribution: 50_000,
-    registeredMembers: 2950,
+    dailyContribution: 30_000,
+    registeredMembers: 4920,
     imageUrl: '/houses/griya-tropis-btn.jpg',
     sourceNote: 'Referensi mitra pengembang BTN Jabodetabek · kuota simulasi',
   },
 
   // =========================================================================
-  // JAWA NON-JABODETABEK (Plafon FLPP Rp 166 Jt – Rp 170 Jt)
+  // JAWA NON-JABODETABEK (Plafon FLPP Rp 166 Jt – Rp 170 Jt @ Rp 30rb/hr)
   // =========================================================================
   {
     id: 'keandra-park-tahap-2',
@@ -100,10 +100,10 @@ export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
     bedrooms: 2,
     bathrooms: 1,
     price: 168_000_000,
-    dailyContribution: 50_000,
-    registeredMembers: 3010,
+    dailyContribution: 30_000,
+    registeredMembers: 5020,
     imageUrl: '/houses/keandra-park-2.jpg',
-    sourceNote: 'Referensi proyek Tulus Asih (Kota Cirebon) di BTN Properti · kuota simulasi',
+    sourceNote: 'Referensi proyek Tulus Asih (Kota Cirebon) · Rp 168 Jt ÷ Rp 30rb = 5.600 peserta · simulasi',
     highlightTag: 'Pilihan Populer',
   },
   {
@@ -121,10 +121,10 @@ export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
     bedrooms: 2,
     bathrooms: 1,
     price: 170_000_000,
-    dailyContribution: 50_000,
-    registeredMembers: 3120,
+    dailyContribution: 30_000,
+    registeredMembers: 5280,
     imageUrl: '/houses/griya-tropis-btn.jpg',
-    sourceNote: 'Contoh acuan Rp 170 Jt ÷ Rp 50rb/hr = 3.400 peserta · kuota simulasi',
+    sourceNote: 'Contoh acuan Rp 170 Jt ÷ Rp 30rb/hr = 5.667 peserta · kuota simulasi',
     highlightTag: 'Hampir Penuh',
   },
   {
@@ -142,14 +142,14 @@ export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
     bedrooms: 2,
     bathrooms: 1,
     price: 166_000_000,
-    dailyContribution: 50_000,
-    registeredMembers: 2890,
+    dailyContribution: 30_000,
+    registeredMembers: 4810,
     imageUrl: '/houses/harmoni-modern-cluster.jpg',
     sourceNote: 'Acuan plafon FLPP Jawa Rp 166 Jt (Kepmen PUPR 689/2023) · kuota simulasi',
   },
 
   // =========================================================================
-  // SUMATRA (Plafon FLPP Rp 166 Jt)
+  // SUMATRA (Plafon FLPP Rp 166 Jt · Kuota 5.534 org @ Rp 30rb/hr · 15,2 thn)
   // =========================================================================
   {
     id: 'grand-deli-residence',
@@ -166,8 +166,8 @@ export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
     bedrooms: 2,
     bathrooms: 1,
     price: 166_000_000,
-    dailyContribution: 50_000,
-    registeredMembers: 2740,
+    dailyContribution: 30_000,
+    registeredMembers: 4590,
     imageUrl: '/houses/griya-tropis-btn.jpg',
     sourceNote: 'Acuan plafon FLPP Sumatra Rp 166 Jt · kuota simulasi',
     highlightTag: 'Pilihan Populer',
@@ -187,15 +187,15 @@ export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
     bedrooms: 2,
     bathrooms: 1,
     price: 166_000_000,
-    dailyContribution: 50_000,
-    registeredMembers: 2960,
+    dailyContribution: 30_000,
+    registeredMembers: 5120,
     imageUrl: '/houses/keandra-park-2.jpg',
     sourceNote: 'Acuan plafon FLPP Sumatra Rp 166 Jt · kuota simulasi',
     highlightTag: 'Hampir Penuh',
   },
 
   // =========================================================================
-  // SULAWESI & KEPRI (Plafon FLPP Rp 173 Jt)
+  // SULAWESI & KEPRI (Plafon FLPP Rp 173 Jt · Kuota 5.767 org @ Rp 30rb/hr)
   // =========================================================================
   {
     id: 'grand-tamalanrea-park',
@@ -212,8 +212,8 @@ export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
     bedrooms: 2,
     bathrooms: 1,
     price: 173_000_000,
-    dailyContribution: 50_000,
-    registeredMembers: 3040,
+    dailyContribution: 30_000,
+    registeredMembers: 5290,
     imageUrl: '/houses/grand-harmoni-park.jpg',
     sourceNote: 'Acuan plafon FLPP Sulawesi & Kepri Rp 173 Jt · kuota simulasi',
     highlightTag: 'Hampir Penuh',
@@ -233,14 +233,14 @@ export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
     bedrooms: 2,
     bathrooms: 1,
     price: 173_000_000,
-    dailyContribution: 50_000,
-    registeredMembers: 2810,
+    dailyContribution: 30_000,
+    registeredMembers: 4680,
     imageUrl: '/houses/harmoni-modern-cluster.jpg',
     sourceNote: 'Acuan plafon FLPP Sulawesi & Kepri Rp 173 Jt · kuota simulasi',
   },
 
   // =========================================================================
-  // KALIMANTAN (Plafon FLPP Rp 182 Jt)
+  // KALIMANTAN (Plafon FLPP Rp 182 Jt · Kuota 6.067 org @ Rp 30rb/hr)
   // =========================================================================
   {
     id: 'borneo-harmoni-park',
@@ -257,8 +257,8 @@ export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
     bedrooms: 2,
     bathrooms: 1,
     price: 182_000_000,
-    dailyContribution: 50_000,
-    registeredMembers: 3190,
+    dailyContribution: 30_000,
+    registeredMembers: 5340,
     imageUrl: '/houses/griya-tropis-btn.jpg',
     sourceNote: 'Acuan plafon FLPP Kalimantan Rp 182 Jt · kuota simulasi',
     highlightTag: 'Pilihan Populer',
@@ -278,14 +278,14 @@ export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
     bedrooms: 2,
     bathrooms: 1,
     price: 182_000_000,
-    dailyContribution: 50_000,
-    registeredMembers: 3020,
+    dailyContribution: 30_000,
+    registeredMembers: 5010,
     imageUrl: '/houses/keandra-park-2.jpg',
     sourceNote: 'Acuan plafon FLPP Kalimantan Rp 182 Jt · kuota simulasi',
   },
 
   // =========================================================================
-  // BALI, NUSA TENGGARA & MALUKU (Plafon FLPP Rp 185 Jt)
+  // BALI, NUSA TENGGARA & MALUKU (Plafon FLPP Rp 185 Jt · Kuota 6.167 org)
   // =========================================================================
   {
     id: 'bali-graha-lestari',
@@ -302,8 +302,8 @@ export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
     bedrooms: 2,
     bathrooms: 1,
     price: 185_000_000,
-    dailyContribution: 50_000,
-    registeredMembers: 3110,
+    dailyContribution: 30_000,
+    registeredMembers: 5240,
     imageUrl: '/houses/griya-tropis-btn.jpg',
     sourceNote: 'Acuan plafon FLPP Bali, Nusra & Maluku Rp 185 Jt · kuota simulasi',
     highlightTag: 'Pilihan Populer',
@@ -323,14 +323,14 @@ export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
     bedrooms: 2,
     bathrooms: 1,
     price: 185_000_000,
-    dailyContribution: 50_000,
-    registeredMembers: 2890,
+    dailyContribution: 30_000,
+    registeredMembers: 4840,
     imageUrl: '/houses/harmoni-modern-cluster.jpg',
     sourceNote: 'Acuan plafon FLPP Bali, Nusra & Maluku Rp 185 Jt · kuota simulasi',
   },
 
   // =========================================================================
-  // PAPUA & PAPUA BARAT (Plafon FLPP Rp 240 Jt)
+  // PAPUA & PAPUA BARAT (Plafon FLPP Rp 240 Jt · Kuota 8.000 org @ Rp 30rb/hr)
   // =========================================================================
   {
     id: 'grand-sentani-park',
@@ -347,10 +347,10 @@ export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
     bedrooms: 2,
     bathrooms: 1,
     price: 240_000_000,
-    dailyContribution: 60_000,
-    registeredMembers: 3420,
+    dailyContribution: 30_000,
+    registeredMembers: 6890,
     imageUrl: '/houses/grand-harmoni-park.jpg',
-    sourceNote: 'Acuan plafon FLPP Papua Rp 240 Jt · iuran Rp 60rb/hr (4.000 peserta) · kuota simulasi',
+    sourceNote: 'Acuan plafon FLPP Papua Rp 240 Jt · iuran Rp 30rb/hr (8.000 peserta) · kuota simulasi',
     highlightTag: 'Pilihan Populer',
   },
   {
@@ -368,10 +368,10 @@ export const BTN_HOUSING_CATALOG: BtnHousingProject[] = [
     bedrooms: 2,
     bathrooms: 1,
     price: 240_000_000,
-    dailyContribution: 60_000,
-    registeredMembers: 3150,
+    dailyContribution: 30_000,
+    registeredMembers: 6320,
     imageUrl: '/houses/harmoni-modern-cluster.jpg',
-    sourceNote: 'Acuan plafon FLPP Papua Rp 240 Jt · kuota simulasi',
+    sourceNote: 'Acuan plafon FLPP Papua Rp 240 Jt · iuran Rp 30rb/hr (8.000 peserta) · kuota simulasi',
   },
 ];
 

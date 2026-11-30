@@ -60,7 +60,7 @@ interface AdminPortalViewProps {
 
 type AdminTab = 'undian' | 'program-nfc' | 'riwayat';
 
-const READINESS_THRESHOLD = 15000000;
+const READINESS_THRESHOLD = 9000000;
 
 export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
   adminUser,
@@ -321,7 +321,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
     }).format(new Date());
 
     const matchedProj = BTN_HOUSING_CATALOG.find((p) => p.id === projectId);
-    const dailyAmt = matchedProj?.dailyContribution ?? 50000;
+    const dailyAmt = matchedProj?.dailyContribution ?? 30000;
     const safePrice = Math.max(50000000, nilaiAwal);
     const totalReqDays = Math.ceil(safePrice / dailyAmt);
 
@@ -671,7 +671,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
                     onChange={(e) => setOnlyReadyCandidates(e.target.checked)}
                     className="rounded border-control text-brand focus:ring-brand"
                   />
-                  <span>Hanya yang siap akad (saldo ≥ Rp 15 Jt)</span>
+                  <span>Hanya yang siap akad (saldo ≥ Rp 9 Jt)</span>
                 </label>
               </div>
             </div>

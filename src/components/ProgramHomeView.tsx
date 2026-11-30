@@ -122,7 +122,7 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
                 {isPublic ? (
                   <>
                     Punya Rumah BTN mulai{' '}
-                    <span className="text-brand whitespace-nowrap">Rp 50rb/hari</span>
+                    <span className="text-brand whitespace-nowrap">Rp 30rb/hari</span>
                   </>
                 ) : (
                   <>
@@ -143,7 +143,7 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
             <div className="grid grid-cols-3 gap-2 sm:gap-3">
               <div className="p-2.5 sm:p-3 rounded-[12px] sm:rounded-[14px] bg-sheet/95 border border-hairline shadow-sm">
                 <div className="font-display text-sm sm:text-lg font-extrabold text-brand tabular-nums leading-tight">
-                  Rp 50rb
+                  Rp 30rb
                 </div>
                 <div className="text-[10.5px] sm:text-[11px] text-ink-secondary font-medium mt-0.5">Iuran / hari</div>
               </div>
@@ -225,7 +225,7 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
               <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] font-semibold">
                 <span className="inline-flex items-center gap-1 text-brand">
                   <Home className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
-                  <span>Contoh: Rp 170 Jt = 3.400 org (9,3 thn)</span>
+                  <span>Contoh: Rp 170 Jt = 5.667 org (15,5 thn)</span>
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full bg-positive-soft text-positive whitespace-nowrap">
                   Kartu NFC Aktif
@@ -346,7 +346,7 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
                 className="w-full aspect-[16/10] object-cover rounded-[13px] block"
               />
               <span className="absolute top-6 left-6 px-3 py-1 rounded-full bg-brand text-white text-xs font-display font-bold shadow-sm">
-                Rp 50rb / hari
+                Rp 30rb / hari
               </span>
             </div>
             <div className="p-5 space-y-1.5">
@@ -546,7 +546,7 @@ export const ProgramHomeView: React.FC<ProgramHomeViewProps> = ({
                 <div className="space-y-0.5">
                   <div className="text-[11px] font-bold text-ochre uppercase">2 · Autodebet Ringan</div>
                   <div className="font-display text-sm font-bold text-ink">
-                    Lanjut Setor Rp 50rb/Hari di BTN
+                    Lanjut Setor Rp 30rb/Hari di BTN
                   </div>
                   <p className="text-xs text-ink-secondary">
                     Progres pelunasan tercatat otomatis setiap hari di akun Anda.

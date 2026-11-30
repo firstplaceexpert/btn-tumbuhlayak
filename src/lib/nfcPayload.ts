@@ -169,7 +169,7 @@ export function resolveNfcPayload(
       const lokasiKota = proj?.city || localMatch?.lokasiKota || 'Indonesia';
       const currentYear = new Date().getFullYear();
       const usiaBangunanTahun = Math.max(0, Math.min(35, currentYear - tahunDibangun));
-      const dailyContribution = proj?.dailyContribution || localMatch?.dailyContribution || 50_000;
+      const dailyContribution = proj?.dailyContribution || localMatch?.dailyContribution || 30_000;
       const totalRequiredDays = Math.ceil(nilaiAwal / dailyContribution);
       const seq = uid.split('-').pop() || '0101';
 

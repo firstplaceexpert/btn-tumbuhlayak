@@ -3,10 +3,10 @@
  *
  * Rumus inti:
  *   Kuota Peserta (N) = ceil(Harga Rumah / Iuran Harian)
- *   Contoh: Rp 170.000.000 / Rp 50.000 = 3.400 orang
+ *   Contoh: Rp 170.000.000 / Rp 30.000 = 5.667 orang
  *   Dana Terkumpul per Hari = N x Iuran Harian = 100% Harga 1 Unit Rumah
  *   Frekuensi Undian = 1 pemenang unit rumah setiap hari (365 unit/tahun)
- *   Durasi Siklus Lunas = N / 365 tahun (contoh: 3.400 / 365 = 9,3 tahun)
+ *   Durasi Siklus Lunas = N / 365 tahun (contoh: 5.667 / 365 = 15,5 tahun)
  *
  * Pengamanan Anti-Gagal Bayar (Skema Hak Huni Sewa-Beli & Penahanan SHM Bank BTN):
  *   Pemenang undian langsung menempati unit dengan Kartu Kunci NFC BTN,

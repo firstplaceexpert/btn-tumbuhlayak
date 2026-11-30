@@ -244,7 +244,7 @@ export default function Home() {
               ...r,
               occupancyStatus: status,
               freezeReason: status === 'dibekukan-tunggakan' ? reason : undefined,
-              paidDays: status === 'lunas-shm' ? r.totalRequiredDays ?? 3400 : r.paidDays,
+              paidDays: status === 'lunas-shm' ? r.totalRequiredDays ?? 5667 : r.paidDays,
             }
           : r
       );
